@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoccerFit - Matan</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00b4d8">
+<link rel="icon" href="icon.png">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0d1b2a;
+color:white;
+text-align:center;
+}
+.container{
+max-width:600px;
+margin:auto;
+padding:20px;
+}
+.card{
+background:#1b263b;
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+text-align:right;
+}
+select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:8px;
+border:none;
+font-size:16px;
+}
+button{
+background:#00b4d8;
+color:black;
+font-weight:bold;
+}
+.exercise{
+margin-bottom:12px;
+padding-bottom:8px;
+border-bottom:1px solid rgba(255,255,255,0.2);
+}
+.category{
+font-size:18px;
+margin-top:10px;
+color:#00e5ff;
+}
+a{
+color:#90e0ef;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>⚽ SoccerFit – Matan</h2>
+
+<select id="age">
+<option value="young">גיל 10-12</option>
+<option value="older">גיל 13-14</option>
+</select>
+
+<button onclick="buildWorkout()">בנה אימון מגוון</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+const database = {
+
+speed:[
+["ספרינט 20 מטר","6 חזרות","https://www.youtube.com/results?search_query=20m+sprint+soccer"],
+["ספרינט 30 מטר","5 חזרות","https://www.youtube.com/results?search_query=30m+sprint+soccer"],
+["שינויי כיוון","6 חזרות","https://www.youtube.com/results?search_query=change+of+direction+soccer"],
+["זיגזג קונוסים","5 חזרות","https://www.youtube.com/results?search_query=soccer+cone+drill"]
+],
+
+power:[
+["סקוואט קפיצה","8 חזרות","https://www.youtube.com/results?search_query=squat+jumps"],
+["קפיצות צד","10 לכל צד","https://www.youtube.com/results?search_query=lateral+jumps"],
+["קפיצה לגובה","8 חזרות","https://www.youtube.com/results?search_query=vertical+jump+training"],
+["קפיצות רחוק","6 חזרות","https://www.youtube.com/results?search_query=broad+jump+exercise"]
+],
+
+strength:[
+["סקוואטים","12 חזרות","https://www.youtube.com/results?search_query=bodyweight+squats"],
+["לאנג'ים","10 לכל רגל","https://www.youtube.com/results?search_query=lunges+exercise"],
+["פלאנק","30 שניות","https://www.youtube.com/results?search_query=plank+exercise"],
+["פלאנק צדדי","30 שניות כל צד","https://www.youtube.com/results?search_query=side+plank"]
+],
+
+endurance:[
+["ריצה 30/30","8 סבבים","https://www.youtube.com/results?search_query=interval+running+soccer"],
+["דריבל 50 מטר","6 חזרות","https://www.youtube.com/results?search_query=soccer+dribbling+drill"],
+["ריצה 60 מטר","6 חזרות","https://www.youtube.com/results?search_query=60m+run"],
+["אינטרוולים 20/20","10 סבבים","https://www.youtube.com/results?search_query=interval+training+soccer"]
+]
+
+};
+
+function pickTwo(arr){
+let shuffled=[...arr].sort(()=>0.5-Math.random());
+return shuffled.slice(0,2);
+}
+
+function buildWorkout(){
+
+let age=document.getElementById("age").value;
+let sets=age==="young"?2:3;
+let rest=age==="young"?"60 שניות":"40 שניות";
+
+let outputHTML="";
+
+let categories=[
+["⚡ מהירות","speed"],
+["💥 כוח מתפרץ","power"],
+["🏋️ כוח","strength"],
+["🫀 סיבולת","endurance"]
+];
+
+categories.forEach(cat=>{
+let picks=pickTwo(database[cat[1]]);
+outputHTML+=`<div class="card"><div class="category">${cat[0]}</div>`;
+
+picks.forEach(ex=>{
+outputHTML+=`
+<div class="exercise">
+<strong>${ex[0]}</strong><br>
+סטים: ${sets}<br>
+חזרות/זמן: ${ex[1]}<br>
+מנוחה: ${rest}<br>
+<a href="${ex[2]}" target="_blank">▶ הדגמה</a>
+</div>
+`;
+});
+
+outputHTML+=`</div>`;
+});
+
+document.getElementById("output").innerHTML=outputHTML;
+
+}
+
+</script>
+
+</body>
+</html>

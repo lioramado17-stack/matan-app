@@ -1,0 +1,15 @@
+{
+  "name": "SoccerFit - Matan",
+  "short_name": "MatanFit",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0d1b2a",
+  "theme_color": "#00b4d8",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
